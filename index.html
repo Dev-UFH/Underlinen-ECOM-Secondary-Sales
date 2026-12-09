@@ -488,8 +488,8 @@ function init(data){
   const h=location.hash.slice(1);go(RENDER[h]?h:'overview');
   addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(RENDER[t]&&t!==cur_tab)go(t)});
 }
-fetch('grn.json').then(r=>r.ok?r.json():null).catch(()=>null).then(g=>{G=g;if(D&&cur_tab==='grn')RENDER.grn()});
-fetch('data.json').then(r=>r.json()).then(init).catch(e=>{$('load').textContent='Could not load data: '+e.message});
+fetch('grn.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(g=>{G=g;if(D&&cur_tab==='grn')RENDER.grn()});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(init).catch(e=>{$('load').textContent='Could not load data: '+e.message});
 }
 </script>
 </body>
